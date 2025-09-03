@@ -29,7 +29,11 @@ const Login = () => {
       onSuccess: (res) => {
           const { data } = res;
           console.log(data);
-          const { _id, name, email, phone, role } = data.data;
+          // Fix: The user data is directly in data.user, not in data.data
+          const user = data.user;
+          // Use id as _id if _id is not available
+          const _id = user._id || user.id;
+          const { name, email, phone, role } = user;
           dispatch(setUser({ _id, name, email, phone, role }));
           navigate("/");
       },

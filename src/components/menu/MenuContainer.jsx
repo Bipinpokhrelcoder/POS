@@ -25,13 +25,26 @@ const MenuContainer = () => {
   };
 
   const handleAddToCart = (item) => {
-    if(itemCount === 0) return;
+    if(itemCount === 0) {
+      // Show feedback to user when trying to add item with zero quantity
+      console.log('Cannot add item with zero quantity');
+      return;
+    }
 
     const {name, price} = item;
-    const newObj = { id: new Date(), name, pricePerQuantity: price, quantity: itemCount, price: price * itemCount };
+    // Use Date.now() for more reliable unique ID
+    const newObj = { 
+      id: Date.now(), 
+      name, 
+      pricePerQuantity: price, 
+      quantity: itemCount, 
+      price: price * itemCount 
+    };
 
+    console.log('Adding item to cart:', newObj);
     dispatch(addItems(newObj));
     setItemCount(0);
+    setItemId(null); // Reset selected item
   }
 
 

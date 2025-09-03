@@ -36,7 +36,7 @@ const RecentOrders = () => {
     enqueueSnackbar("Something went wrong!", { variant: "error" });
   }
 
-  console.log(resData.data.data);
+  console.log(resData?.data?.data);
 
   return (
     <div className="container mx-auto bg-[#262626] p-4 rounded-lg">
@@ -58,7 +58,7 @@ const RecentOrders = () => {
             </tr>
           </thead>
           <tbody>
-            {resData?.data.data.map((order, index) => (
+            {resData?.data?.data?.length > 0 ? resData.data.data.map((order, index) => (
               <tr
                 key={index}
                 className="border-b border-gray-600 hover:bg-[#333]"
@@ -91,7 +91,11 @@ const RecentOrders = () => {
                   {order.paymentMethod}
                 </td>
               </tr>
-            ))}
+            )) : (
+              <tr>
+                <td colSpan="8" className="p-4 text-center text-gray-500">No orders available</td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>

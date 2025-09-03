@@ -42,11 +42,32 @@ const Bill = () => {
   const [orderInfo, setOrderInfo] = useState();
 
   const handlePlaceOrder = async () => {
+    console.log('Place order button clicked');
+    console.log('Payment method:', paymentMethod);
+    console.log('Cart data:', cartData);
+    console.log('Customer data:', customerData);
+    
+    // Validate cart data
+    if (!cartData || cartData.length === 0) {
+      enqueueSnackbar("Your cart is empty. Please add items to place an order!", {
+        variant: "warning",
+      });
+      return;
+    }
+
+    // Validate customer data
+    if (!customerData || !customerData.customerName) {
+      enqueueSnackbar("Customer information is missing. Please add customer details!", {
+        variant: "warning",
+      });
+      return;
+    }
+
+    // Validate payment method
     if (!paymentMethod) {
       enqueueSnackbar("Please select a payment method!", {
         variant: "warning",
       });
-
       return;
     }
 
@@ -193,7 +214,7 @@ const Bill = () => {
     <>
       <div className="flex items-center justify-between px-5 mt-2">
         <p className="text-xs text-[#ababab] font-medium mt-2">
-          Items({cartData.lenght})
+          Items({cartData.length})
         </p>
         <h1 className="text-[#f5f5f5] text-md font-bold">
           ₹{total.toFixed(2)}
@@ -231,14 +252,18 @@ const Bill = () => {
       </div>
 
       <div className="flex items-center gap-3 px-5 mt-4">
-        <button className="bg-[#025cca] px-4 py-3 w-full rounded-lg text-[#f5f5f5] font-semibold text-lg">
+        <button 
+          className="bg-[#025cca] px-4 py-3 w-full rounded-lg text-[#f5f5f5] font-semibold text-lg hover:bg-[#0248ca] transition-colors"
+        >
           Print Receipt
         </button>
         <button
           onClick={handlePlaceOrder}
-          className="bg-[#f6b100] px-4 py-3 w-full rounded-lg text-[#1f1f1f] font-semibold text-lg"
+          type="button"
+          disabled={orderMutation.isLoading || tableUpdateMutation.isLoading}
+          className="bg-[#f6b100] px-4 py-3 w-full rounded-lg text-[#1f1f1f] font-semibold text-lg hover:bg-[#e5a700] active:bg-[#d49a00] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          Place Order
+          {(orderMutation.isLoading || tableUpdateMutation.isLoading) ? 'Processing...' : 'Place Order'}
         </button>
       </div>
 

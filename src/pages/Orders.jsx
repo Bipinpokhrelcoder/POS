@@ -53,8 +53,8 @@ const Orders = () => {
 
       <div className="grid grid-cols-3 gap-3 px-16 py-4 overflow-y-scroll scrollbar-hide">
         {
-          resData?.data.data.length > 0 ? (
-            resData.data.data.map((order) => {
+          resData?.data?.data?.length > 0 ? (
+            resData?.data?.data?.map((order) => {
               return <OrderCard key={order._id} order={order} />
             })
           ) : <p className="col-span-3 text-gray-500">No orders available</p>
